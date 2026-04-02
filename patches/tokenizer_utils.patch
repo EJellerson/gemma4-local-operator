@@ -1,0 +1,8 @@
+--- a/mlx_lm/tokenizer_utils.py
++++ b/mlx_lm/tokenizer_utils.py
+@@ -493,6 +493,8 @@
+     elif "<tool_call>" in chat_template and "tool_call.name" in chat_template:
+         return "json_tools"
++    elif "<|tool_call>" in chat_template and "<tool_call|>" in chat_template:
++        return "gemma4"
+     return None

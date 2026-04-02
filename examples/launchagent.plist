@@ -1,0 +1,49 @@
+<!--
+  macOS LaunchAgent template for Gemma 4 via mlx_vlm.server.
+
+  Usage:
+    1. Copy this file to ~/Library/LaunchAgents/gemma4server.plist
+    2. Edit paths below to match your installation
+    3. Bootstrap: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/gemma4server.plist
+    4. Stop:      launchctl bootout  gui/$(id -u) ~/Library/LaunchAgents/gemma4server.plist
+-->
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>gemma4server</string>
+  <key>ProgramArguments</key>
+  <array>
+    <!-- Path to python in your dedicated Gemma venv -->
+    <string>/path/to/project/.venv-gemma4/bin/python</string>
+    <string>-m</string>
+    <string>mlx_vlm.server</string>
+    <string>--model</string>
+    <!-- Absolute path to quantized model directory -->
+    <string>/path/to/project/models/gemma4-26b-a4b-it-4bit</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>8080</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>WorkingDirectory</key>
+  <string>/path/to/project</string>
+  <key>StandardOutPath</key>
+  <string>/path/to/project/logs/gemma4server.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/project/logs/gemma4server.error.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/YOUR_USERNAME</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+</dict>
+</plist>

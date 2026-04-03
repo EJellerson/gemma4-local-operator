@@ -41,6 +41,12 @@ Gemma 4 26B A4B uses an architecture where ~4B parameters are active per token o
 
 Generation speed improved roughly **4x**. Memory usage dropped roughly **50%**. Output quality improved on operator-style drafting and structured tool selection tasks.
 
+### Why Apple Silicon
+
+Community reports show Gemma 4 26B A4B running at ~11 tok/s on an NVIDIA 5060 Ti (16 GB VRAM). This setup hits 100-112 tok/s — roughly **10x faster** on a machine with no discrete GPU.
+
+The reason is architectural fit. Apple Silicon unified memory means model weights don't need to be copied between CPU and GPU memory. MLX is built for that memory model. The sparse A4B architecture (~4B params active per token) barely touches most weights on each forward pass, and unified memory makes that access pattern very cheap. A 36 GB Mac Studio holds the entire 14 GB quantized model with room to spare — no offloading, no swapping, no PCIe bottleneck.
+
 ## Key Gotchas
 
 ### 1. Model field must be the exact local path

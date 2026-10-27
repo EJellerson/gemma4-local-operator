@@ -39,7 +39,7 @@ Gemma 4 26B A4B uses an architecture where ~4B parameters are active per token o
 | Native tool calling | N/A (different format) | Working after parser patch |
 | Operator reply quality | Good | Better |
 
-Generation speed improved roughly **4x**. Memory usage dropped roughly **50%**. Output quality improved on operator-style drafting and structured tool selection tasks.
+Generation speed improved roughly **4x**. Memory usage dropped about **40%**. Output quality improved on operator-style drafting and structured tool selection tasks.
 
 ### Why Apple Silicon
 
